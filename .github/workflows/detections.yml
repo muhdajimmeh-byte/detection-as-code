@@ -1,0 +1,48 @@
+name: detections
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate rule library
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Schema, ATT&CK mapping, condition parsing, and -- the part that matters --
+      # every rule executed against its true-positive and true-negative fixtures.
+      - name: Rule schema and behaviour tests
+        run: pytest tests -q
+
+      # A rule that cannot be expressed in the target query language is a rule
+      # the SOC cannot actually deploy.
+      - name: Compile every rule to Splunk SPL and Sentinel KQL
+        run: python tools/convert.py --check
+
+      - name: ATT&CK coverage matrix is up to date
+        run: python tools/coverage.py --check
+
+      - name: Build deployable queries
+        run: |
+          python tools/convert.py --target splunk --out build/
+          python tools/convert.py --target kql --out build/
+
+      - name: Upload compiled queries
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-queries
+          path: build/
+          retention-days: 14
