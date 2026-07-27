@@ -1,0 +1,5 @@
+# Rules and fixtures are read by CI on Linux; keep line endings stable so a
+# Windows checkout does not produce spurious diffs.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
