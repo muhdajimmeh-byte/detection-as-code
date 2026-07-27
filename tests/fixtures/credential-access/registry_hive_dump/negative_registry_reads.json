@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Querying a hive is read-only and extremely common.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:10:00.100",
+    "ProcessId": 2200,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "OriginalFileName": "reg.exe",
+    "CommandLine": "reg.exe query HKLM\\SYSTEM\\CurrentControlSet\\Services\\Sysmon /v Start",
+    "User": "LAB\\svc_inventory",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "_comment": "Exporting an application key under HKCU, which holds no credentials.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:12:44.550",
+    "ProcessId": 2260,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "OriginalFileName": "reg.exe",
+    "CommandLine": "reg.exe export HKCU\\Software\\Vendor\\AppSettings C:\\Temp\\appsettings.reg",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "esentutl used for an ordinary database repair, not for ntds.dit.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:15:03.771",
+    "ProcessId": 2310,
+    "Image": "C:\\Windows\\System32\\esentutl.exe",
+    "OriginalFileName": "esentutl.exe",
+    "CommandLine": "esentutl.exe /p C:\\ProgramData\\App\\cache.edb",
+    "User": "LAB\\svc_app",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\services.exe"
+  }
+]

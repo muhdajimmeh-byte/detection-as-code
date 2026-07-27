@@ -1,0 +1,54 @@
+title: Volume Shadow Copy Deletion or Recovery Disabled
+id: 8bb075fd-55b5-4785-bba6-77d398afaad1
+status: test
+description: >-
+  Detects shadow copies being deleted or Windows recovery being switched off.
+  This is the step ransomware takes immediately before, or while, encrypting a
+  host, because it removes the victim's cheapest route back. It is one of the
+  few detections that justifies automated containment: by the time an analyst
+  has read the alert, encryption is usually already running, so the playbook
+  isolates the host first and asks questions second.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Muhammad Azim
+date: 2026/06/17
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_vssadmin:
+    Image|endswith:
+      - '\vssadmin.exe'
+      - '\diskshadow.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadow'
+  selection_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  selection_bcdedit:
+    Image|endswith: '\bcdedit.exe'
+    CommandLine|contains:
+      - 'recoveryenabled no'
+      - 'bootstatuspolicy ignoreallfailures'
+  selection_wbadmin:
+    Image|endswith: '\wbadmin.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'catalog'
+  condition: 1 of selection_*
+fields:
+  - CommandLine
+  - ParentImage
+  - ParentCommandLine
+  - User
+falsepositives:
+  - Backup products prune their own shadow copies on a schedule. These run as a
+    service account from a vendor directory; filter on the full parent path.
+  - Disk-imaging and migration tooling during a planned refresh.
+level: critical

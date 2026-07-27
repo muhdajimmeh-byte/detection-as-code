@@ -1,0 +1,33 @@
+[
+  {
+    "_comment": "Unsigned binary staged in %TEMP% opening LSASS with PROCESS_VM_READ. CallTrace shows an unbacked memory region, a strong secondary indicator.",
+    "EventID": 10,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:26:51.093",
+    "SourceProcessGUID": "{a1b2c3d4-8f55-6685-2100-000000000700}",
+    "SourceProcessId": 7312,
+    "SourceThreadId": 4820,
+    "SourceImage": "C:\\Users\\azim\\AppData\\Local\\Temp\\dmp64.exe",
+    "TargetProcessGUID": "{a1b2c3d4-7a01-6685-0c00-000000000700}",
+    "TargetProcessId": 728,
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1410",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d234|C:\\Windows\\System32\\KERNELBASE.dll+2d51e|UNKNOWN(00007FFA1C2E1A40)",
+    "User": "LAB\\azim"
+  },
+  {
+    "_comment": "Full-control mask via a renamed copy of a known dumper.",
+    "EventID": 10,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:27:14.771",
+    "SourceProcessId": 7360,
+    "SourceImage": "C:\\Users\\Public\\Downloads\\report_viewer.exe",
+    "TargetProcessId": 728,
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1fffff",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d234|UNKNOWN(00007FFA0A1B2C30)",
+    "User": "LAB\\azim"
+  }
+]

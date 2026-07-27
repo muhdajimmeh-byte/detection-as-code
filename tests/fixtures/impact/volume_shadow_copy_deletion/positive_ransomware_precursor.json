@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "The canonical ransomware precursor.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:52:01.775",
+    "ProcessId": 7900,
+    "Image": "C:\\Windows\\System32\\vssadmin.exe",
+    "OriginalFileName": "VSSADMIN.EXE",
+    "CommandLine": "vssadmin.exe delete shadows /all /quiet",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Users\\azim\\AppData\\Local\\Temp\\svchost.exe"
+  },
+  {
+    "_comment": "WMI variant, used when vssadmin.exe is blocked by application control.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:52:04.019",
+    "ProcessId": 7912,
+    "Image": "C:\\Windows\\System32\\wbem\\wmic.exe",
+    "OriginalFileName": "wmic.exe",
+    "CommandLine": "wmic.exe shadowcopy delete /nointeractive",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Users\\azim\\AppData\\Local\\Temp\\svchost.exe"
+  },
+  {
+    "_comment": "Recovery environment disabled so the user cannot roll back.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:52:07.442",
+    "ProcessId": 7930,
+    "Image": "C:\\Windows\\System32\\bcdedit.exe",
+    "OriginalFileName": "bcdedit.exe",
+    "CommandLine": "bcdedit.exe /set {default} recoveryenabled No",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Users\\azim\\AppData\\Local\\Temp\\svchost.exe"
+  }
+]

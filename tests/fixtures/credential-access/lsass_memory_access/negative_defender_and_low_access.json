@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Microsoft Defender's engine reading LSASS from the versioned Platform directory. Legitimate and constant.",
+    "EventID": 10,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:00:12.004",
+    "SourceProcessId": 3960,
+    "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24050.7-0\\MsMpEng.exe",
+    "TargetProcessId": 728,
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1410",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d234|C:\\Windows\\System32\\KERNELBASE.dll+2d51e",
+    "User": "NT AUTHORITY\\SYSTEM"
+  },
+  {
+    "_comment": "PROCESS_QUERY_LIMITED_INFORMATION only (0x1000). Cannot read memory, so it is not a dumping attempt.",
+    "EventID": 10,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:05:44.512",
+    "SourceProcessId": 8100,
+    "SourceImage": "C:\\Users\\azim\\AppData\\Local\\Temp\\inventory.exe",
+    "TargetProcessId": 728,
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1000",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d234",
+    "User": "LAB\\azim"
+  },
+  {
+    "_comment": "High access mask, but the target is not LSASS.",
+    "EventID": 10,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:06:02.900",
+    "SourceProcessId": 8140,
+    "SourceImage": "C:\\Windows\\System32\\taskmgr.exe",
+    "TargetProcessId": 5544,
+    "TargetImage": "C:\\Windows\\System32\\notepad.exe",
+    "GrantedAccess": "0x1fffff",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d234",
+    "User": "LAB\\azim"
+  }
+]

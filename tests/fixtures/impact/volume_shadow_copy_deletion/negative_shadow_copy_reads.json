@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Listing shadow copies is read-only and extremely common in support scripts.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:05:00.100",
+    "ProcessId": 2900,
+    "Image": "C:\\Windows\\System32\\vssadmin.exe",
+    "OriginalFileName": "VSSADMIN.EXE",
+    "CommandLine": "vssadmin.exe list shadows",
+    "User": "LAB\\svc_backup",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "_comment": "Creating a shadow copy, which is what a backup actually does.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:05:12.640",
+    "ProcessId": 2914,
+    "Image": "C:\\Windows\\System32\\wbem\\wmic.exe",
+    "OriginalFileName": "wmic.exe",
+    "CommandLine": "wmic.exe shadowcopy call create Volume='C:\\'",
+    "User": "LAB\\svc_backup",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "_comment": "bcdedit reading configuration rather than disabling recovery.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:06:44.201",
+    "ProcessId": 2960,
+    "Image": "C:\\Windows\\System32\\bcdedit.exe",
+    "OriginalFileName": "bcdedit.exe",
+    "CommandLine": "bcdedit.exe /enum {current}",
+    "User": "LAB\\svc_backup",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

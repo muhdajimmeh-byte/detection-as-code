@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "The classic pair: SAM plus SYSTEM gives hashes and the boot key to decrypt them.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:30:11.004",
+    "ProcessId": 7400,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "OriginalFileName": "reg.exe",
+    "CommandLine": "reg.exe save hklm\\sam C:\\Users\\Public\\s.hiv",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "SYSTEM hive, second half of the pair.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:30:14.660",
+    "ProcessId": 7412,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "OriginalFileName": "reg.exe",
+    "CommandLine": "reg.exe save HKLM\\SYSTEM C:\\Users\\Public\\y.hiv",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "Domain controller variant: copying the AD database out via a signed built-in.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "DC-01.lab.local",
+    "UtcTime": "2026-06-14 09:33:40.881",
+    "ProcessId": 5210,
+    "Image": "C:\\Windows\\System32\\esentutl.exe",
+    "OriginalFileName": "esentutl.exe",
+    "CommandLine": "esentutl.exe /y /vss C:\\Windows\\NTDS\\ntds.dit /d C:\\Temp\\n.dit",
+    "User": "LAB\\svc_admin",
+    "IntegrityLevel": "System",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

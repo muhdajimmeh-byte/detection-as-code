@@ -1,0 +1,69 @@
+title: LSASS Process Access With Credential-Dumping Access Mask
+id: 44a82b4b-cdac-4415-af5e-40309c1c3f9d
+status: test
+description: >-
+  Detects a process opening a handle to lsass.exe with an access mask that
+  permits reading process memory. LSASS holds cached credentials, so this is the
+  single event that separates a nuisance infection from an incident that is
+  about to spread laterally. Matching on the access mask rather than on the
+  source image is deliberate: it survives renamed tooling and custom dumpers,
+  which signature-based rules on mimikatz.exe do not. The tuning filter carries
+  the endpoint protection and Windows platform processes that legitimately read
+  LSASS.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+author: Muhammad Azim
+date: 2026/06/16
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+# Defender XDR does not surface the process-access mask, and the mask is the
+# entire basis of this detection. Emitting a KQL query without it would look
+# like coverage while catching nothing, so the conversion is opted out
+# explicitly rather than silently degraded.
+x-unsupported-backends:
+  - kql
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1418'
+      - '0x1438'
+      - '0x143a'
+      - '0x1f0fff'
+      - '0x1f1fff'
+      - '0x1f2fff'
+      - '0x1fffff'
+  filter_platform:
+    SourceImage|startswith:
+      - 'C:\Program Files\Windows Defender\'
+      - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+      - 'C:\Windows\System32\wbem\WmiPrvSE.exe'
+      - 'C:\Windows\System32\wininit.exe'
+      - 'C:\Windows\System32\csrss.exe'
+      - 'C:\Windows\System32\services.exe'
+      - 'C:\Windows\System32\lsass.exe'
+      - 'C:\Windows\System32\MsMpEng.exe'
+      - 'C:\Windows\System32\taskmgr.exe'
+  condition: selection and not filter_platform
+fields:
+  - SourceImage
+  - SourceProcessId
+  - GrantedAccess
+  - CallTrace
+  - User
+falsepositives:
+  - Endpoint protection, backup agents and some performance monitoring suites
+    read LSASS legitimately. Every one of them should be enumerated in the
+    filter by full path, never by file name alone, or an attacker only has to
+    name their dumper MsMpEng.exe.
+  - Windows Error Reporting during an actual LSASS crash. Correlate with
+    Application log event 1000 before escalating.
+level: critical
