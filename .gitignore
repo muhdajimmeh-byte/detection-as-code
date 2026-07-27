@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated query artifacts -- rebuilt by tools/convert.py in CI
+build/
+
+# Real telemetry never belongs in this repository. Only hand-written
+# synthetic fixtures under tests/fixtures/ are committed.
+*.evtx
+telemetry/
+raw-logs/
+*.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
