@@ -1,0 +1,41 @@
+[
+  {
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:02.101",
+    "ProcessId": 6800,
+    "Image": "C:\\Windows\\System32\\whoami.exe",
+    "OriginalFileName": "whoami.exe",
+    "CommandLine": "whoami /all",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:19.442",
+    "ProcessId": 6812,
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "OriginalFileName": "net.exe",
+    "CommandLine": "net localgroup administrators",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:41.887",
+    "ProcessId": 6840,
+    "Image": "C:\\Windows\\System32\\nltest.exe",
+    "OriginalFileName": "nltest.exe",
+    "CommandLine": "nltest /domain_trusts /all_trusts",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  }
+]

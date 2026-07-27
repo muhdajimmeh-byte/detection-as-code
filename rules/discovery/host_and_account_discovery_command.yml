@@ -1,0 +1,62 @@
+title: Host and Account Discovery Command
+id: 8965f163-80a9-4db9-a179-c6ad687ca240
+status: test
+description: >-
+  Detects a single built-in discovery command running. On its own this is
+  deliberately low-signal and is not worth an analyst's time: administrators,
+  logon scripts and helpdesk staff run whoami and ipconfig constantly, and
+  alerting on each one would bury the queue. The value of this rule is as the
+  base event for the discovery-burst correlation, which fires only when several
+  distinct commands run back to back under one account. Keep it informational
+  and let the correlation do the alerting.
+references:
+  - https://attack.mitre.org/techniques/T1087/
+  - https://attack.mitre.org/techniques/T1082/
+author: Muhammad Azim
+date: 2026/06/18
+tags:
+  - attack.discovery
+  - attack.t1082
+  - attack.t1087.001
+  - attack.t1016
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_builtin:
+    Image|endswith:
+      - '\whoami.exe'
+      - '\hostname.exe'
+      - '\systeminfo.exe'
+      - '\ipconfig.exe'
+      - '\arp.exe'
+      - '\route.exe'
+      - '\nltest.exe'
+      - '\quser.exe'
+      - '\qwinsta.exe'
+      - '\tasklist.exe'
+      - '\netstat.exe'
+  selection_net_subcommand:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains:
+      - ' user'
+      - ' group'
+      - ' localgroup'
+      - ' view'
+      - ' share'
+      - ' accounts'
+  condition: 1 of selection_*
+fields:
+  - CommandLine
+  - ParentImage
+  - User
+  - Computer
+falsepositives:
+  - Routine administration and helpdesk troubleshooting. This is expected and is
+    precisely why the rule is informational rather than an alert.
+  - Logon scripts and inventory agents that enumerate group membership on every
+    logon. Exclude the service account they run as from the correlation, not
+    from this base rule, so the telemetry stays available for hunting.
+level: informational

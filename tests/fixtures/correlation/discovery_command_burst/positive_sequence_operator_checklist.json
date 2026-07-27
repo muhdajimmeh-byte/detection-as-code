@@ -1,0 +1,57 @@
+[
+  {
+    "_comment": "Six discovery commands in 47 seconds under one account. No human types this fast while reading output.",
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:02.101",
+    "Image": "C:\\Windows\\System32\\whoami.exe",
+    "CommandLine": "whoami /all",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:11.550",
+    "Image": "C:\\Windows\\System32\\hostname.exe",
+    "CommandLine": "hostname",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:19.442",
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net localgroup administrators",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:27.900",
+    "Image": "C:\\Windows\\System32\\ipconfig.exe",
+    "CommandLine": "ipconfig /all",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:35.019",
+    "Image": "C:\\Windows\\System32\\systeminfo.exe",
+    "CommandLine": "systeminfo",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:13:49.663",
+    "Image": "C:\\Windows\\System32\\nltest.exe",
+    "CommandLine": "nltest /domain_trusts /all_trusts",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  }
+]

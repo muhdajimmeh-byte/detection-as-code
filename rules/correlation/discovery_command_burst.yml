@@ -1,0 +1,36 @@
+title: Discovery Command Burst by a Single Account
+id: 68fbc0d7-26bc-481f-a1ae-e47ced1877a6
+status: test
+description: >-
+  Fires when one account runs five or more distinct host or account discovery
+  commands on the same machine inside five minutes. Any one of those commands is
+  unremarkable, which is why the base rule is informational. The burst is not:
+  a human administrator troubleshooting types a command, reads the output and
+  thinks, while an operator working from a checklist or a script fires the whole
+  set in seconds. This is the rule that turns unusable telemetry into a single
+  actionable alert, and it is the reason the base rule exists at all.
+references:
+  - https://attack.mitre.org/tactics/TA0007/
+author: Muhammad Azim
+date: 2026/06/18
+correlation:
+  type: event_count
+  rules:
+    - 8965f163-80a9-4db9-a179-c6ad687ca240
+  group-by:
+    - Computer
+    - User
+  timespan: 5m
+  condition:
+    gte: 5
+tags:
+  - attack.discovery
+  - attack.t1082
+  - attack.t1087.001
+falsepositives:
+  - Inventory and asset-management agents that enumerate the host on a schedule.
+    These run as a known service account; exclude that account here rather than
+    weakening the base rule.
+  - A genuine administrator working an incident of their own. Confirm against the
+    change calendar and the account's normal working pattern before escalating.
+level: high

@@ -1,0 +1,30 @@
+[
+  {
+    "_comment": "net.exe used to map a drive rather than to enumerate. The subcommand guard matters.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:00:11.004",
+    "ProcessId": 3300,
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "OriginalFileName": "net.exe",
+    "CommandLine": "net use Z: \\\\fileserver\\finance /persistent:yes",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "An ordinary editor launch.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:02:30.550",
+    "ProcessId": 3410,
+    "Image": "C:\\Windows\\System32\\notepad.exe",
+    "OriginalFileName": "NOTEPAD.EXE",
+    "CommandLine": "notepad.exe C:\\Users\\azim\\Documents\\notes.txt",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\explorer.exe"
+  }
+]

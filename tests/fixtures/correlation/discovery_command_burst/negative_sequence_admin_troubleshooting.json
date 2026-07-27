@@ -1,0 +1,58 @@
+[
+  {
+    "_comment": "Same six commands, but spread across a working morning as a human actually troubleshoots. Never five inside any five-minute window.",
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:02:11.000",
+    "Image": "C:\\Windows\\System32\\ipconfig.exe",
+    "CommandLine": "ipconfig /all",
+    "User": "LAB\\helpdesk1",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:14:40.000",
+    "Image": "C:\\Windows\\System32\\whoami.exe",
+    "CommandLine": "whoami",
+    "User": "LAB\\helpdesk1",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:31:05.000",
+    "Image": "C:\\Windows\\System32\\hostname.exe",
+    "CommandLine": "hostname",
+    "User": "LAB\\helpdesk1",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:58:22.000",
+    "Image": "C:\\Windows\\System32\\systeminfo.exe",
+    "CommandLine": "systeminfo",
+    "User": "LAB\\helpdesk1",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "Two different accounts each running a few commands must not add up across the group-by.",
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:58:31.000",
+    "Image": "C:\\Windows\\System32\\arp.exe",
+    "CommandLine": "arp -a",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "EventID": 1,
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:58:44.000",
+    "Image": "C:\\Windows\\System32\\quser.exe",
+    "CommandLine": "quser",
+    "User": "LAB\\azim",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]
