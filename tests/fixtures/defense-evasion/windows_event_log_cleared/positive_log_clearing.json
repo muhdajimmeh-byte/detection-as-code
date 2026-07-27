@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Security log cleared from an interactive shell.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:41:12.204",
+    "ProcessId": 7480,
+    "Image": "C:\\Windows\\System32\\wevtutil.exe",
+    "OriginalFileName": "wevtutil.exe",
+    "CommandLine": "wevtutil.exe cl Security",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "PowerShell route.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:41:30.918",
+    "ProcessId": 7502,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe -c Clear-EventLog -LogName System,Application",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "WMI route.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:41:55.660",
+    "ProcessId": 7530,
+    "Image": "C:\\Windows\\System32\\wbem\\wmic.exe",
+    "OriginalFileName": "wmic.exe",
+    "CommandLine": "wmic.exe nteventlog where LogFileName='Security' ClearEventLog",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

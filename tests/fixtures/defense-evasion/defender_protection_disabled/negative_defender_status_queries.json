@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Read-only status check. Touches the Defender cmdlet namespace but changes nothing.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:30:00.100",
+    "ProcessId": 4400,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe -NoProfile -Command Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled",
+    "User": "LAB\\svc_inventory",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\taskeng.exe"
+  },
+  {
+    "_comment": "Set-MpPreference used for an unrelated, non-protection setting.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:31:12.640",
+    "ProcessId": 4412,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe Set-MpPreference -ScanScheduleDay 3",
+    "User": "LAB\\svc_inventory",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\taskeng.exe"
+  },
+  {
+    "_comment": "reg.exe querying an unrelated hive.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:32:05.008",
+    "ProcessId": 4500,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "OriginalFileName": "reg.exe",
+    "CommandLine": "reg query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion /v ProgramFilesDir",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

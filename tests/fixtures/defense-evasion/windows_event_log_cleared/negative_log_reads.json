@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "wevtutil used to QUERY a log, not clear it. 'qe' is read-only.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 07:10:04.330",
+    "ProcessId": 3110,
+    "Image": "C:\\Windows\\System32\\wevtutil.exe",
+    "OriginalFileName": "wevtutil.exe",
+    "CommandLine": "wevtutil.exe qe Security /c:50 /rd:true /f:text",
+    "User": "LAB\\svc_audit",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "_comment": "wevtutil exporting a log for collection. Also read-only.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 07:11:22.117",
+    "ProcessId": 3140,
+    "Image": "C:\\Windows\\System32\\wevtutil.exe",
+    "OriginalFileName": "wevtutil.exe",
+    "CommandLine": "wevtutil.exe epl System C:\\Collect\\system.evtx",
+    "User": "LAB\\svc_audit",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "_comment": "Reading events via PowerShell.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 07:12:40.881",
+    "ProcessId": 3180,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe -c Get-EventLog -LogName Security -Newest 100",
+    "User": "LAB\\svc_audit",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\taskeng.exe"
+  }
+]

@@ -1,0 +1,48 @@
+title: Windows Event Log Cleared
+id: f00cab7a-0f3b-4290-97e8-f7614722ad4c
+status: test
+description: >-
+  Detects the Security, System or PowerShell event logs being cleared. Outside
+  of a deliberate, ticketed maintenance action there is almost no legitimate
+  reason to clear a log on a workstation, and doing so destroys exactly the
+  evidence an investigation needs. Treat this as anti-forensics rather than as
+  housekeeping: the correct response is to pull the forwarded copy of the log
+  from the SIEM before the local copy is gone, then scope what the account did
+  in the hour beforehand.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Muhammad Azim
+date: 2026/06/17
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_wevtutil:
+    Image|endswith: '\wevtutil.exe'
+    CommandLine|contains:
+      - ' cl '
+      - ' clear-log '
+  selection_powershell:
+    CommandLine|contains:
+      - 'Clear-EventLog'
+      - 'Remove-EventLog'
+      - '.ClearEventLog('
+  selection_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains: 'ClearEventLog'
+  condition: 1 of selection_*
+fields:
+  - CommandLine
+  - ParentImage
+  - User
+  - IntegrityLevel
+falsepositives:
+  - Golden-image build and sysprep pipelines clear logs deliberately. These run
+    from a known build account on a known host; filter on that account, not on
+    the command.
+  - Some log-rotation scripts on servers with small log partitions. Confirm the
+    script path is under a managed directory before excluding it.
+level: high

@@ -1,0 +1,28 @@
+[
+  {
+    "_comment": "reg.exe writing a Run value that points at a binary masquerading as svchost inside the user's roaming profile.",
+    "EventID": 13,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:18:07.640",
+    "EventType": "SetValue",
+    "ProcessId": 7010,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "TargetObject": "HKU\\S-1-5-21-1004336348-1177238915-682003330-1013\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDriveUpdater",
+    "Details": "\"C:\\Users\\azim\\AppData\\Roaming\\Microsoft\\svchost.exe\" -silent",
+    "User": "LAB\\azim"
+  },
+  {
+    "_comment": "Winlogon Shell hijack written by PowerShell.",
+    "EventID": 13,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:19:44.115",
+    "EventType": "SetValue",
+    "ProcessId": 6784,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+    "Details": "explorer.exe, C:\\Users\\Public\\rt.exe",
+    "User": "LAB\\azim"
+  }
+]

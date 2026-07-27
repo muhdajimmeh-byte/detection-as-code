@@ -1,0 +1,41 @@
+[
+  {
+    "_comment": "A signed application under Program Files registering its own updater at install time.",
+    "EventID": 13,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-13 16:41:22.309",
+    "EventType": "SetValue",
+    "ProcessId": 4180,
+    "Image": "C:\\Program Files\\Zoom\\bin\\Zoom.exe",
+    "TargetObject": "HKU\\S-1-5-21-1004336348-1177238915-682003330-1013\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Zoom",
+    "Details": "\"C:\\Program Files\\Zoom\\bin\\Zoom.exe\" --autostart",
+    "User": "LAB\\azim"
+  },
+  {
+    "_comment": "msiexec writing a RunOnce entry during a normal MSI install.",
+    "EventID": 13,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-13 16:44:10.882",
+    "EventType": "SetValue",
+    "ProcessId": 4402,
+    "Image": "C:\\Windows\\System32\\msiexec.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\CleanupInstall",
+    "Details": "C:\\Windows\\System32\\msiexec.exe /qn /x {90160000-0011-0000-0000-0000000FF1CE}",
+    "User": "NT AUTHORITY\\SYSTEM"
+  },
+  {
+    "_comment": "A registry write somewhere else entirely.",
+    "EventID": 13,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 08:00:00.001",
+    "EventType": "SetValue",
+    "ProcessId": 1288,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "TargetObject": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Spooler\\Start",
+    "Details": "DWORD (0x00000002)",
+    "User": "NT AUTHORITY\\SYSTEM"
+  }
+]

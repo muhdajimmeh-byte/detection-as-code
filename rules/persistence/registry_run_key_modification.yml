@@ -1,0 +1,53 @@
+title: Autorun Registry Key Written by an Uncommon Process
+id: 1bfdd0ce-208d-4baf-a6ad-d05aa8cd5b40
+status: test
+description: >-
+  Detects a value being written to one of the Windows autorun locations, which
+  is the cheapest and still the most common way for commodity malware to
+  survive a reboot. The registry paths themselves are written by legitimate
+  installers all day, so the signal here comes from the tuning filter: writes
+  from msiexec and from binaries already installed under Program Files are
+  excluded, leaving writes that originate from user-writable directories and
+  from living-off-the-land binaries such as reg.exe and powershell.exe.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Muhammad Azim
+date: 2026/06/16
+tags:
+  - attack.persistence
+  - attack.t1547.001
+  - attack.privilege-escalation
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    EventID: 13
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+      - '\CurrentVersion\RunServices\'
+      - '\CurrentVersion\RunServicesOnce\'
+      - '\CurrentVersion\Explorer\User Shell Folders\'
+      - '\CurrentVersion\Winlogon\Shell'
+      - '\CurrentVersion\Winlogon\Userinit'
+      - '\CurrentVersion\Policies\Explorer\Run\'
+  filter_installers:
+    Image|startswith:
+      - 'C:\Program Files\'
+      - 'C:\Program Files (x86)\'
+      - 'C:\Windows\System32\msiexec.exe'
+      - 'C:\Windows\SysWOW64\msiexec.exe'
+      - 'C:\Windows\System32\svchost.exe'
+  condition: selection and not filter_installers
+fields:
+  - TargetObject
+  - Details
+  - Image
+  - User
+falsepositives:
+  - Portable applications and per-user installers that legitimately write a Run
+    key from a staging directory under %LOCALAPPDATA%. Baseline these per estate.
+  - Logon-script tooling that rewrites Userinit. If present, filter on the exact
+    Details value rather than removing the TargetObject.
+level: medium

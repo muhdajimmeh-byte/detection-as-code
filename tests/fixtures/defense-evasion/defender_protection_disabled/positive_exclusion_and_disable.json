@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Exclusion added for the staging directory the next stage will be written to.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:15:02.331",
+    "ProcessId": 6912,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe -nop -c Add-MpPreference -ExclusionPath 'C:\\Users\\azim\\AppData\\Roaming\\Microsoft'",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "Real-time monitoring switched off wholesale.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:15:19.884",
+    "ProcessId": 6940,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe Set-MpPreference -DisableRealtimeMonitoring $true",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "Registry route, used when the cmdlets are blocked by policy.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:16:40.117",
+    "ProcessId": 7002,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "OriginalFileName": "reg.exe",
+    "CommandLine": "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\" /v C:\\Users\\Public /t REG_DWORD /d 0 /f",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

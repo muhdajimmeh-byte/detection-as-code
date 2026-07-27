@@ -1,0 +1,63 @@
+title: Microsoft Defender Protection Disabled or Exclusion Added
+id: 68fa4ec9-53dc-423d-8dad-d081c1e22324
+status: test
+description: >-
+  Detects an attempt to blind Microsoft Defender, either by adding a path,
+  extension or process exclusion, or by switching off a protection component
+  outright. Attackers do this immediately before staging their payload, so the
+  exclusion path in the alert usually names the directory the next stage will
+  land in. Both the PowerShell cmdlet route and the direct registry route are
+  covered, because an operator who is blocked from one will use the other.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+author: Muhammad Azim
+date: 2026/06/16
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_cmdlet:
+    CommandLine|contains:
+      - 'Add-MpPreference'
+      - 'Set-MpPreference'
+  selection_cmdlet_target:
+    CommandLine|contains:
+      - 'ExclusionPath'
+      - 'ExclusionExtension'
+      - 'ExclusionProcess'
+      - 'ExclusionIpAddress'
+      - 'DisableRealtimeMonitoring'
+      - 'DisableBehaviorMonitoring'
+      - 'DisableIOAVProtection'
+      - 'DisableScriptScanning'
+      - 'DisableBlockAtFirstSeen'
+      - 'MAPSReporting 0'
+  selection_registry_route:
+    Image|endswith: '\reg.exe'
+    CommandLine|contains:
+      - '\Windows Defender\Exclusions'
+      - '\Windows Defender\Real-Time Protection'
+      - 'DisableAntiSpyware'
+  selection_service_route:
+    CommandLine|contains:
+      - 'sc stop WinDefend'
+      - 'sc delete WinDefend'
+      - 'sc config WinDefend start= disabled'
+      - 'Stop-Service WinDefend'
+      - 'Uninstall-WindowsFeature Windows-Defender'
+  condition: (selection_cmdlet and selection_cmdlet_target) or selection_registry_route or selection_service_route
+fields:
+  - CommandLine
+  - ParentImage
+  - User
+  - IntegrityLevel
+falsepositives:
+  - Endpoint engineering teams add exclusions for line-of-business applications
+    and for developer toolchains. These should arrive from a management platform
+    such as Intune or SCCM, so filter on the parent process, not on the path.
+  - Antivirus migrations legitimately disable Defender. Expect a burst during a
+    planned rollout and confirm against the change calendar.
+level: high
