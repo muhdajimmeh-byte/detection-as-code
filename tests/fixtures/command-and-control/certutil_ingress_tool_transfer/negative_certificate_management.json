@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Genuine certificate store enumeration.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:40:00.100",
+    "ProcessId": 2400,
+    "Image": "C:\\Windows\\System32\\certutil.exe",
+    "OriginalFileName": "CertUtil.exe",
+    "CommandLine": "certutil.exe -store my",
+    "User": "LAB\\svc_pki",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "_comment": "Hashing a file, which is read-only and common in build scripts.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:41:44.220",
+    "ProcessId": 2440,
+    "Image": "C:\\Windows\\System32\\certutil.exe",
+    "OriginalFileName": "CertUtil.exe",
+    "CommandLine": "certutil.exe -hashfile C:\\Builds\\release.zip SHA256",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "A different binary downloading something. Image guard keeps this to the curl rule, not this one.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 06:43:12.771",
+    "ProcessId": 2480,
+    "Image": "C:\\Windows\\System32\\curl.exe",
+    "OriginalFileName": "curl.exe",
+    "CommandLine": "curl.exe -o C:\\Temp\\data.json https://api.internal.lab/v1/inventory",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

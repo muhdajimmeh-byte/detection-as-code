@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "The service side, running as SYSTEM on the target host.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-12.lab.local",
+    "UtcTime": "2026-06-14 10:04:18.220",
+    "ProcessId": 4820,
+    "Image": "C:\\Windows\\PSEXESVC.exe",
+    "OriginalFileName": "psexesvc.exe",
+    "CommandLine": "C:\\Windows\\PSEXESVC.exe",
+    "User": "NT AUTHORITY\\SYSTEM",
+    "IntegrityLevel": "System",
+    "ParentImage": "C:\\Windows\\System32\\services.exe"
+  },
+  {
+    "_comment": "Renamed service binary. Image no longer says psexesvc, OriginalFileName still does.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-12.lab.local",
+    "UtcTime": "2026-06-14 10:06:44.881",
+    "ProcessId": 4902,
+    "Image": "C:\\Windows\\winupdsvc.exe",
+    "OriginalFileName": "psexesvc.exe",
+    "CommandLine": "C:\\Windows\\winupdsvc.exe",
+    "User": "NT AUTHORITY\\SYSTEM",
+    "IntegrityLevel": "System",
+    "ParentImage": "C:\\Windows\\System32\\services.exe"
+  },
+  {
+    "_comment": "The client side, seen on the originating workstation.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 10:04:15.117",
+    "ProcessId": 8220,
+    "Image": "C:\\Users\\azim\\AppData\\Local\\Temp\\px.exe",
+    "OriginalFileName": "psexec.c",
+    "CommandLine": "px.exe \\\\WKSTN-12 -u LAB\\svc_admin -p Summer2026! -accepteula -s cmd.exe /c whoami",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

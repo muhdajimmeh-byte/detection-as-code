@@ -1,0 +1,48 @@
+title: Certutil Used to Download or Decode a Payload
+id: 099ed948-388c-4bf2-83ab-af3b89356a5f
+status: test
+description: >-
+  Detects certutil.exe being used as a downloader or as a base64 decoder rather
+  than for certificate management. It is signed by Microsoft, present on every
+  Windows host and allowed through most application control policies, which is
+  exactly why operators reach for it when they need to pull a second stage
+  without dropping their own tooling. The decode path matters as much as the
+  download path: it is how a payload that arrived as harmless-looking text
+  becomes an executable on disk.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: Muhammad Azim
+date: 2026/06/19
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.defense-evasion
+  - attack.t1140
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    - Image|endswith: '\certutil.exe'
+    - OriginalFileName: 'CertUtil.exe'
+  selection_download:
+    CommandLine|contains:
+      - 'urlcache'
+      - 'verifyctl'
+  selection_decode:
+    CommandLine|contains:
+      - '-decode'
+      - '/decode'
+      - 'decodehex'
+  condition: selection_image and (selection_download or selection_decode)
+fields:
+  - CommandLine
+  - ParentImage
+  - ParentCommandLine
+  - User
+falsepositives:
+  - A small number of enterprise PKI scripts use certutil -urlcache to refresh
+    CRLs. These fetch a .crl from an internal CA over an internal hostname;
+    filter on that hostname rather than dropping the urlcache term.
+level: high

@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "A different Sysinternals tool taking -accepteula, with no UNC target.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 07:20:00.400",
+    "ProcessId": 3600,
+    "Image": "C:\\Tools\\sdelete64.exe",
+    "OriginalFileName": "sdelete.exe",
+    "CommandLine": "sdelete64.exe -accepteula -p 1 C:\\Temp\\scratch.bin",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "Ordinary SMB drive mapping. Has the UNC path but no -accepteula and no service binary.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 07:22:31.005",
+    "ProcessId": 3644,
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "OriginalFileName": "net.exe",
+    "CommandLine": "net use Z: \\\\fileserver\\finance /persistent:yes",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "_comment": "A legitimate service starting from Program Files.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-12.lab.local",
+    "UtcTime": "2026-06-14 07:25:10.660",
+    "ProcessId": 1900,
+    "Image": "C:\\Program Files\\Vendor\\Agent\\agentsvc.exe",
+    "OriginalFileName": "agentsvc.exe",
+    "CommandLine": "\"C:\\Program Files\\Vendor\\Agent\\agentsvc.exe\"",
+    "User": "NT AUTHORITY\\SYSTEM",
+    "IntegrityLevel": "System",
+    "ParentImage": "C:\\Windows\\System32\\services.exe"
+  }
+]
