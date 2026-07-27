@@ -1,0 +1,32 @@
+[
+  {
+    "_comment": "Forward-slash switch prefix plus the two-letter abbreviation. Windows accepts both; a rule written only for ' -enc ' misses this.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:31:02.006",
+    "ProcessId": 7120,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell /w hidden /ec SQBFAFgAIAAnAHQAZQBzAHQAJwA=",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "ParentCommandLine": "cmd.exe /c start /min powershell /w hidden /ec SQBFAFgAIAAnAHQAZQBzAHQAJwA="
+  },
+  {
+    "_comment": "Renamed binary: the operator copied powershell.exe to update.exe, so Image no longer ends in powershell.exe. OriginalFileName survives the rename and still identifies it.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 09:44:51.883",
+    "ProcessId": 7644,
+    "Image": "C:\\Users\\azim\\AppData\\Local\\Temp\\update.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "Description": "Windows PowerShell",
+    "CommandLine": "update.exe -nop -enc SQBFAFgAIAAnAHIAdQBuACcA",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  }
+]

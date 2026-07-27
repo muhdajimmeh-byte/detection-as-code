@@ -1,0 +1,46 @@
+title: Mshta Executing Remote or Inline Script
+id: e52e8b0a-ecae-4d64-afa7-bd41a90ca688
+status: test
+description: >-
+  Detects mshta.exe running a remote HTA or an inline script protocol handler.
+  Mshta is a signed Microsoft binary that will happily execute script fetched
+  over HTTP or embedded directly on its own command line, which lets an operator
+  run code without ever writing a script file to disk for an on-access scanner
+  to inspect. Legitimate use is almost always a local .hta belonging to an
+  installed application, so a URL or a script protocol on the command line is
+  the discriminator.
+references:
+  - https://attack.mitre.org/techniques/T1218/005/
+  - https://lolbas-project.github.io/lolbas/Binaries/Mshta/
+author: Muhammad Azim
+date: 2026/06/19
+tags:
+  - attack.defense-evasion
+  - attack.t1218.005
+  - attack.execution
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    - Image|endswith: '\mshta.exe'
+    - OriginalFileName: 'MSHTA.EXE'
+  selection_payload:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - 'javascript:'
+      - 'vbscript:'
+      - 'about:'
+      - '\\\\'
+  condition: all of selection_*
+fields:
+  - CommandLine
+  - ParentImage
+  - ParentCommandLine
+  - User
+falsepositives:
+  - A few legacy line-of-business applications ship an HTA served from an
+    internal web server. Filter on the specific internal hostname; do not remove
+    the http:// term wholesale.
+level: high

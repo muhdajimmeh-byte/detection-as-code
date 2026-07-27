@@ -1,0 +1,30 @@
+[
+  {
+    "_comment": "An installed application's own local HTA. No URL, no script protocol, no UNC path.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 07:50:00.220",
+    "ProcessId": 3800,
+    "Image": "C:\\Windows\\System32\\mshta.exe",
+    "OriginalFileName": "MSHTA.EXE",
+    "CommandLine": "mshta.exe \"C:\\Program Files\\LegacyApp\\console.hta\"",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\explorer.exe"
+  },
+  {
+    "_comment": "A browser opening a URL. Not mshta, so out of scope for this rule.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 07:52:19.005",
+    "ProcessId": 3900,
+    "Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "OriginalFileName": "chrome.exe",
+    "CommandLine": "\"chrome.exe\" http://intranet.lab/portal",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\explorer.exe"
+  }
+]

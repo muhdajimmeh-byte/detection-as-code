@@ -1,0 +1,52 @@
+title: Encoded PowerShell Command Line
+id: dc96e175-1cc4-4d3a-b98f-5848888d44ca
+status: test
+description: >-
+  Detects PowerShell started with an encoded command payload. Encoding the
+  payload hides it from command-line string matching and from an analyst reading
+  the process tree, which is why it appears in most commodity loaders and in the
+  first stage of many phishing chains. PowerShell accepts any unambiguous
+  abbreviation of -EncodedCommand, so this rule matches the short forms as well,
+  and uses the windash modifier because Windows also accepts a forward slash or
+  a Unicode dash as the switch prefix.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh
+author: Muhammad Azim
+date: 2026/06/15
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  selection_flag:
+    CommandLine|windash|contains:
+      - ' -e '
+      - ' -en '
+      - ' -enc '
+      - ' -enco'
+      - ' -ec '
+      - ' -encodedcommand '
+  condition: selection_image and selection_flag
+fields:
+  - CommandLine
+  - ParentImage
+  - ParentCommandLine
+  - User
+falsepositives:
+  - Software deployment tooling (SCCM/Intune packages, a handful of vendor
+    installers) legitimately passes encoded commands. Baseline which parent
+    processes do this in your estate and add them as a filter rather than
+    lowering the severity.
+  - Some monitoring agents wrap scheduled PowerShell jobs in -EncodedCommand to
+    avoid quoting problems.
+level: high

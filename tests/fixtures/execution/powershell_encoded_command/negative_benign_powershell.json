@@ -1,0 +1,44 @@
+[
+  {
+    "_comment": "Routine admin script. -ExecutionPolicy starts with '-e' but is not the encoded-command switch; a naive '-e' substring rule fires on this and floods the queue.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 03:00:01.114",
+    "ProcessId": 3320,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Scripts\\NightlyBackup.ps1 -Environment Production",
+    "User": "LAB\\svc_backup",
+    "IntegrityLevel": "High",
+    "ParentImage": "C:\\Windows\\System32\\taskeng.exe"
+  },
+  {
+    "_comment": "A non-PowerShell binary that happens to take an -enc flag. The image guard keeps this out of the queue.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 11:07:45.221",
+    "ProcessId": 9002,
+    "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+    "OriginalFileName": "7z.exe",
+    "CommandLine": "\"C:\\Program Files\\7-Zip\\7z.exe\" a -enc archive.7z C:\\Users\\azim\\Documents\\report.docx",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\explorer.exe"
+  },
+  {
+    "_comment": "PowerShell with no encoding at all.",
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "WKSTN-07.lab.local",
+    "UtcTime": "2026-06-14 13:22:10.500",
+    "ProcessId": 5510,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "OriginalFileName": "PowerShell.EXE",
+    "CommandLine": "powershell.exe Get-Service -Name Spooler",
+    "User": "LAB\\azim",
+    "IntegrityLevel": "Medium",
+    "ParentImage": "C:\\Windows\\explorer.exe"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "Computer": "WKSTN-07.lab.local",
+  "UtcTime": "2026-06-14 09:12:33.401",
+  "ProcessGuid": "{a1b2c3d4-8f21-6685-1e00-000000000700}",
+  "ProcessId": 6784,
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "OriginalFileName": "PowerShell.EXE",
+  "CommandLine": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA",
+  "CurrentDirectory": "C:\\Users\\azim\\Downloads\\",
+  "User": "LAB\\azim",
+  "IntegrityLevel": "Medium",
+  "ParentProcessId": 4312,
+  "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+  "ParentCommandLine": "\"C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE\" /n \"C:\\Users\\azim\\Downloads\\Invoice_JUN2026.docm\"",
+  "ParentUser": "LAB\\azim"
+}
