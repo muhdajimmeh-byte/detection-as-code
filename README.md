@@ -133,7 +133,7 @@ pytest · GitHub Actions
 
 ## Author
 
-**Muhammad Azim** — [LinkedIn](https://linkedin.com/in/azim-muhammad-bb9791411/) ·
+**Muhammad Azim** — [LinkedIn](https://linkedin.com/in/muhammad-azim-bb9791411/) ·
 [GitHub](https://github.com/muhdajimmeh-byte)
 
 ## Disclaimer
